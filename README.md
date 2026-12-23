@@ -1,38 +1,54 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Brewhaus - Specialty Coffee
 
-Live demo: https://landing-page-business-nine.vercel.app/#menu
+Landing page untuk kedai kopi Brewhaus di Jakarta Selatan, dibangun dengan
+Next.js App Router dan Tailwind CSS. Halaman tunggal berisi hero, tentang,
+menu dengan tab kategori, testimoni, kontak, dan footer.
 
-## Getting Started
+Live demo: https://landing-page-business-nine.vercel.app
 
-First, run the development server:
+## Fitur
+
+- Hero section dengan animasi reveal saat scroll
+- Menu 10 item dalam 3 kategori: Espresso Bar, Pour Over, dan Food
+- Data menu terpusat di `lib/menu.js`
+- Testimoni pelanggan
+- Info kontak dan jam operasional
+- Responsif untuk mobile dan desktop
+
+## Tech Stack
+
+- Next.js 14 (App Router)
+- React 18
+- Tailwind CSS 3
+
+## Menjalankan
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Tes dan Build
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm test
+npm run lint
+npm run build
+```
 
-## Learn More
+Tes memakai `node:test` bawaan Node.js dan memeriksa struktur serta format
+harga data menu di `lib/menu.js`. CI di `.github/workflows/ci.yml` menjalankan
+tes, lint, dan build pada setiap push dan pull request.
 
-To learn more about Next.js, take a look at the following resources:
+## Struktur
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/` - layout dan halaman utama
+- `components/` - Navbar, Hero, About, Menu, Testimonials, Contact, Footer
+- `lib/menu.js` - data menu per kategori
+- `tests/` - tes data menu
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+MIT. Lihat file [LICENSE](LICENSE).
